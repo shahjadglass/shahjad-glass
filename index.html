@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#176b47">
+  <meta name="theme-color" content="#031d17">
   <meta name="description" content="SHAHJAD GLASS — glass, aluminium, LED mirrors, shower partitions and interior solutions in Wazirabad, Sector 52, Gurugram.">
   <title>SHAHJAD GLASS | Glass & Interior Solutions</title>
   <style>
@@ -248,6 +248,40 @@
     @media(max-width:850px) { .membership-grid { grid-template-columns:1fr 1fr; } }
     @media(max-width:620px) { .membership-grid { grid-template-columns:1fr; } .membership-card { padding:23px; } }
 
+  
+    /* Premium Emerald Green + Matte Black + Gold visual theme */
+    :root{--green:#0b6b4b;--green-dark:#031d17;--green-light:#e6f0eb;--ink:#10251e;--muted:#64736b;--line:#d7e2da;--bg:#f7f8f5;--shadow:0 18px 48px rgba(3,29,23,.16);--gold:#c89b3c;--gold-light:#f2d88f}
+    body{background:#f7f8f5;color:var(--ink)}
+    .topbar{background:#031d17;color:#f3e5bd}
+    header{background:rgba(3,29,23,.97);border-bottom:1px solid rgba(200,155,60,.42);color:#fffdf8}
+    .brand-name{color:#fffdf8}.brand-tag{color:#d9c58e}
+    .brand-mark{background:linear-gradient(145deg,#0b6b4b,#031d17);color:var(--gold-light);border:1px solid var(--gold);box-shadow:0 7px 20px rgba(200,155,60,.18)}
+    nav a{color:#fffdf8}nav a:hover{color:var(--gold-light)}nav a:not(.btn)::after{background:var(--gold)}
+    .menu-toggle{background:#09291f;color:var(--gold-light);border-color:rgba(200,155,60,.5)}
+    .btn-primary{color:#10251e;background:linear-gradient(135deg,#f5dc98,#c89b3c);box-shadow:0 8px 22px rgba(200,155,60,.25)}
+    .btn-primary:hover{background:linear-gradient(135deg,#ffe9ad,#b98728);color:#071c15}
+    .btn-outline{color:#0b6b4b;background:#fffdf8;border:1px solid var(--gold)}
+    .btn-light{color:#f4dfaa;background:#06271d;border:1px solid var(--gold)}
+    .hero{background:radial-gradient(ellipse at 88% 18%,rgba(200,155,60,.18),transparent 36%),linear-gradient(135deg,#031d17,#0b4b37 58%,#e9eee8)}
+    .eyebrow{border-color:rgba(200,155,60,.55);color:#f2d88f;background:#06271d}.dot{background:var(--gold)}
+    h1 span{color:#c89b3c}.hero-copy{color:#e3e9e4}.trust-row{color:#f2e8cf}.check,.kicker{color:#b78a2e}
+    .hero-photo{border:7px solid rgba(200,155,60,.5);box-shadow:0 22px 55px rgba(3,29,23,.25)}
+    .float-card{background:#06271d;color:#fffdf8;border-color:rgba(200,155,60,.65)}.float-card strong{color:var(--gold-light)}.float-card small{color:#d6dfd8}
+    .soft-section{background:#e9eee9}
+    .service-card,.step,.price-panel,form,details,.membership-card{background:#fffefa;border-color:#d9dfd7;box-shadow:0 10px 30px rgba(3,29,23,.07)}
+    .service-icon,.step-number{background:linear-gradient(145deg,#0b6b4b,#031d17);color:var(--gold-light)}
+    .service-card a,td:last-child{color:#0b6b4b}
+    .price-note,.contact-info{background:linear-gradient(145deg,#0b4b37,#031d17);border:1px solid rgba(200,155,60,.5)}
+    .price-panel h3{background:#09291f;color:#f5e6bd;border-bottom-color:rgba(200,155,60,.3)}
+    .membership-card.featured{border:2px solid var(--gold);box-shadow:0 16px 38px rgba(3,29,23,.12)}
+    .membership-tag{background:#f4ead0;color:#6f5116}.membership-price{color:#0b4b37}
+    input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(200,155,60,.18)}
+    .cta-band{background:linear-gradient(120deg,#031d17,#0b4b37);border:1px solid rgba(200,155,60,.55)}
+    footer{background:#031d17;color:#fffdf8;border-top:1px solid rgba(200,155,60,.45)}
+    footer .footer-inner p,.footer-links{color:#e0d6bd}
+    .whatsapp-float{background:linear-gradient(135deg,#0b6b4b,#031d17);border:1px solid rgba(200,155,60,.65)}
+    @media(max-width:620px){nav{background:#031d17;border-bottom-color:rgba(200,155,60,.4)}nav a{color:#fffdf8;border-bottom-color:rgba(255,255,255,.1)}}
+
   </style>
 </head>
 <body>
@@ -266,12 +300,12 @@
       </a>
       <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
       <nav id="mainNav" aria-label="Main navigation">
+        <a href="#membership">Membership</a>
         <a href="#services">Services</a>
         <a href="#products">Products</a>
-        <a href="#membership">Membership</a>
-        <a href="#prices">Price List</a>
         <a href="#gallery">Our Work</a>
         <a href="#contact">Contact</a>
+        <a href="#prices">Price List</a>
         <a class="btn btn-primary nav-quote" href="#contact">Get a Quote ↗</a>
       </nav>
     </div>
@@ -301,6 +335,60 @@
           </div>
           <div class="float-card"><strong>Designed around you</strong><small>Thoughtful finishes for homes, offices and commercial spaces.</small></div>
         </div>
+      </div>
+    </section>
+
+    <section class="soft-section" id="membership">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="kicker">Care plans & priority support</div>
+            <h2>Membership & Maintenance Plans</h2>
+            <p>Choose the support that suits your home, office or commercial space. Contact us to confirm coverage and schedule.</p>
+          </div>
+        </div>
+        <div class="membership-grid">
+          <article class="membership-card">
+            <span class="membership-tag">Pay when you need a service</span>
+            <h3>On-Demand Service</h3>
+            <div class="membership-price">₹199 <small>/ inspection</small></div>
+            <p class="section-intro">Book a visit whenever you need glass or fitting assistance.</p>
+            <ul>
+              <li>Inspection / visit charge: ₹199</li>
+              <li>Estimate after inspection: free</li>
+              <li>Repair, material and installation charged separately</li>
+              <li>Emergency transport within 5 km: ₹100, where applicable</li>
+            </ul>
+            <a class="btn btn-outline" href="#contact" data-service="Other / not sure yet">Enquire now ↗</a>
+          </article>
+          <article class="membership-card featured">
+            <span class="membership-tag">Priority support</span>
+            <h3>Priority Emergency</h3>
+            <div class="membership-price">₹199 <small>/ month</small></div>
+            <p class="section-intro">For customers who want faster attention when an urgent glass-related issue comes up.</p>
+            <ul>
+              <li>Priority handling of emergency requests</li>
+              <li>Target response: within 24 hours, subject to availability and location</li>
+              <li>Inspection, repair, parts and transport charges may apply separately</li>
+              <li>Membership renewal and coverage confirmed with the team</li>
+            </ul>
+            <a class="btn btn-primary" href="https://wa.me/919667611525?text=Hello%20SHAHJAD%20GLASS%2C%20I%20want%20to%20join%20the%20Priority%20Emergency%20Membership%20at%20Rs.%20199%20per%20month." target="_blank" rel="noopener">Join via WhatsApp ↗</a>
+          </article>
+          <article class="membership-card">
+            <span class="membership-tag">For offices & commercial spaces</span>
+            <h3>Office Gate Maintenance</h3>
+            <div class="membership-price">From ₹1,499 <small>/ month</small></div>
+            <p class="section-intro">Planned maintenance support for office gates and related fittings.</p>
+            <ul>
+              <li><strong>Gold Membership</strong> (2–5 gates): ₹1,499 per month</li>
+              <li><strong>Diamond Membership</strong> (5–10 gates): ₹2,499 per month</li>
+              <li><strong>Platinum Membership</strong> (10–15 gates): ₹5,199 per month</li>
+              <li>Monthly inspection, minor repairs and priority support as agreed</li>
+            </ul>
+            <a class="btn btn-outline" href="https://wa.me/919667611525?text=Hello%20SHAHJAD%20GLASS%2C%20please%20share%20an%20office%20gate%20maintenance%20membership%20quotation." target="_blank" rel="noopener">Get office plan quote ↗</a>
+          </article>
+        </div>
+        <p class="membership-note">Plan terms, service coverage, visit schedule and any additional charges will be confirmed before activation. Online recurring payments are not enabled yet; membership requests are currently handled through WhatsApp.</p>
       </div>
     </section>
 
@@ -407,60 +495,6 @@
       </div>
     </section>
 
-
-    <section class="soft-section" id="membership">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <div class="kicker">Care plans & priority support</div>
-            <h2>Membership & Maintenance Plans</h2>
-            <p>Choose the support that suits your home, office or commercial space. Contact us to confirm coverage and schedule.</p>
-          </div>
-        </div>
-        <div class="membership-grid">
-          <article class="membership-card">
-            <span class="membership-tag">Pay when you need a service</span>
-            <h3>On-Demand Service</h3>
-            <div class="membership-price">₹199 <small>/ inspection</small></div>
-            <p class="section-intro">Book a visit whenever you need glass or fitting assistance.</p>
-            <ul>
-              <li>Inspection / visit charge: ₹199</li>
-              <li>Estimate after inspection: free</li>
-              <li>Repair, material and installation charged separately</li>
-              <li>Emergency transport within 5 km: ₹100, where applicable</li>
-            </ul>
-            <a class="btn btn-outline" href="#contact" data-service="Other / not sure yet">Enquire now ↗</a>
-          </article>
-          <article class="membership-card featured">
-            <span class="membership-tag">Priority support</span>
-            <h3>Priority Emergency</h3>
-            <div class="membership-price">₹199 <small>/ month</small></div>
-            <p class="section-intro">For customers who want faster attention when an urgent glass-related issue comes up.</p>
-            <ul>
-              <li>Priority handling of emergency requests</li>
-              <li>Target response: within 24 hours, subject to availability and location</li>
-              <li>Inspection, repair, parts and transport charges may apply separately</li>
-              <li>Membership renewal and coverage confirmed with the team</li>
-            </ul>
-            <a class="btn btn-primary" href="https://wa.me/919667611525?text=Hello%20SHAHJAD%20GLASS%2C%20I%20want%20to%20join%20the%20Priority%20Emergency%20Membership%20at%20Rs.%20199%20per%20month." target="_blank" rel="noopener">Join via WhatsApp ↗</a>
-          </article>
-          <article class="membership-card">
-            <span class="membership-tag">For offices & commercial spaces</span>
-            <h3>Office Gate Maintenance</h3>
-            <div class="membership-price">From ₹1,499 <small>/ month</small></div>
-            <p class="section-intro">Planned maintenance support for office gates and related fittings.</p>
-            <ul>
-              <li>2–5 gates: ₹1,499 per month</li>
-              <li>5–10 gates: ₹2,499 per month</li>
-              <li>10–15 gates: custom pricing</li>
-              <li>Monthly inspection, minor repairs and priority support as agreed</li>
-            </ul>
-            <a class="btn btn-outline" href="https://wa.me/919667611525?text=Hello%20SHAHJAD%20GLASS%2C%20please%20share%20an%20office%20gate%20maintenance%20membership%20quotation." target="_blank" rel="noopener">Get office plan quote ↗</a>
-          </article>
-        </div>
-        <p class="membership-note">Plan terms, service coverage, visit schedule and any additional charges will be confirmed before activation. Online recurring payments are not enabled yet; membership requests are currently handled through WhatsApp.</p>
-      </div>
-    </section>
 
     <section id="gallery">
       <div class="container">
