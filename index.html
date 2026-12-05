@@ -615,7 +615,11 @@
 #shahjad-assistant{position:fixed;right:18px;bottom:88px;z-index:30;width:min(350px,calc(100vw - 28px));color:#fff;font-family:inherit}
 #shahjad-assistant .sa-card{background:linear-gradient(145deg,#031d17,#0b4936);border:1px solid #c89b3c;border-radius:22px;box-shadow:0 18px 50px #031d1760;overflow:hidden}
 #shahjad-assistant .sa-head{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid #c89b3c55}
-#shahjad-assistant .sa-avatar{width:58px;height:58px;flex:0 0 58px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 34%,#f0c6a4 0 22%,transparent 23%),radial-gradient(ellipse at 50% 85%,#0b6b4b 0 44%,transparent 45%),radial-gradient(ellipse at 50% 34%,#302018 0 37%,transparent 38%),linear-gradient(145deg,#e8d3a0,#a67b36);border:2px solid #d7b65e}
+#shahjad-assistant .sa-avatar{width:104px;height:126px;flex:0 0 104px;display:block;object-fit:cover;object-position:50% 22%;border-radius:14px;border:2px solid #d7b65e;box-shadow:0 7px 20px #0006;transition:transform .25s ease,filter .25s ease}
+#shahjad-assistant .sa-avatar.is-speaking{animation:saPresenter 1.7s ease-in-out infinite;filter:brightness(1.06)}
+@keyframes saPresenter{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-3px) scale(1.012)}}
+#shahjad-assistant .sa-head{align-items:center}
+@media(max-width:620px){#shahjad-assistant .sa-avatar{width:88px;height:108px;flex-basis:88px}}
 #shahjad-assistant .sa-title{font-weight:800;color:#f7e6b6}#shahjad-assistant .sa-sub{font-size:12px;color:#c9d9cf}
 #shahjad-assistant .sa-body{padding:14px 16px}#shahjad-assistant .sa-message{font-size:14px;line-height:1.5;background:#ffffff12;border:1px solid #ffffff20;border-radius:14px;padding:12px;margin-bottom:12px}
 #shahjad-assistant .sa-actions{display:flex;gap:8px;flex-wrap:wrap}#shahjad-assistant button{border:1px solid #c89b3c;border-radius:999px;padding:10px 13px;background:#082b20;color:#fff;font-weight:700;font-size:13px;cursor:pointer}
@@ -624,7 +628,7 @@
 </style>
 <aside id="shahjad-assistant" aria-label="Shahjad Glass voice assistant">
  <div class="sa-card">
-  <div class="sa-head"><div class="sa-avatar" aria-hidden="true"></div><div><div class="sa-title">Shahjad AI Assistant</div><div class="sa-sub">Virtual Receptionist · हिंदी / English</div></div><button type="button" class="sa-close" id="saClose" aria-label="Close assistant">×</button></div>
+  <div class="sa-head"><img class="sa-avatar" src="https://raw.githubusercontent.com/shahjadglass/shahjad-glass/main/e9cdbb41-7e7d-49fa-93c8-62fd33e1cfef.png" alt="Shahjad Glass virtual receptionist"><div><div class="sa-title">Shahjad AI Assistant</div><div class="sa-sub">Virtual Receptionist · हिंदी / English</div></div><button type="button" class="sa-close" id="saClose" aria-label="Close assistant">×</button></div>
   <div class="sa-body"><div class="sa-message" id="saMessage" aria-live="polite">Hello! नमस्ते! Shahjad Glass and Paints में आपका स्वागत है। आप किस भाषा में बात करना पसंद करेंगे?</div>
    <div class="sa-actions" id="saLanguage"><button type="button" class="sa-primary" data-lang="hi-IN">🇮🇳 हिंदी में बात करें</button><button type="button" data-lang="en-IN">🇬🇧 Speak in English</button></div>
    <div class="sa-actions" id="saVoiceActions" hidden><button type="button" class="sa-primary" id="saListen">🎙️ बोलकर पूछें</button><button type="button" id="saRepeat">🔊 दोबारा सुनें</button><button type="button" id="saWhatsApp">WhatsApp enquiry</button></div>
@@ -637,7 +641,7 @@
  const root=document.getElementById('shahjad-assistant');if(!root||root.dataset.ready)return;root.dataset.ready='1';
  const msg=root.querySelector('#saMessage'),status=root.querySelector('#saStatus'),langs=root.querySelector('#saLanguage'),actions=root.querySelector('#saVoiceActions');
  let lang='hi-IN',lastText='',recognition=null;
- function say(t){lastText=t;msg.textContent=t;if(!('speechSynthesis'in window)){status.textContent='इस browser में voice playback उपलब्ध नहीं है।';return;}window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=lang;u.rate=.96;u.pitch=1.02;u.onstart=function(){status.textContent=lang==='hi-IN'?'Assistant बोल रही है…':'Assistant is speaking…';};u.onend=function(){status.textContent=lang==='hi-IN'?'अब आप बोलकर सवाल पूछ सकते हैं।':'You can now ask a question by voice.';};window.speechSynthesis.speak(u);}
+ function say(t){lastText=t;msg.textContent=t;if(!('speechSynthesis'in window)){status.textContent='इस browser में voice playback उपलब्ध नहीं है।';return;}window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=lang;u.rate=.96;u.pitch=1.02;u.onstart=function(){const face=root.querySelector('.sa-avatar');if(face)face.classList.add('is-speaking');status.textContent=lang==='hi-IN'?'Assistant बोल रही है…':'Assistant is speaking…';};u.onend=function(){const face=root.querySelector('.sa-avatar');if(face)face.classList.remove('is-speaking');status.textContent=lang==='hi-IN'?'अब आप बोलकर सवाल पूछ सकते हैं।':'You can now ask a question by voice.';};window.speechSynthesis.speak(u);}
  function answer(raw){const q=raw.toLowerCase();let a;
  if(/price|rate|कीमत|दाम|रेट|प्राइस/.test(q))a=lang==='hi-IN'?'हमारी वेबसाइट पर ग्लास और मिरर की शुरुआती कीमतें Price List में दी गई हैं। सही quotation के लिए WhatsApp पर measurements भेजें।':'Starting prices for glass and mirrors are listed in our Price List. For an accurate quote, send your measurements on WhatsApp.';
  else if(/membership|मेंबर|सदस्यता|प्लान/.test(q))a=lang==='hi-IN'?'हमारे membership plans में On-Demand Inspection, Priority Emergency और Office Gate Maintenance के Gold, Diamond और Platinum विकल्प हैं। Membership section में विवरण देखें।':'We offer On-Demand Inspection, Priority Emergency, and Gold, Diamond and Platinum Office Gate Maintenance plans. See the Membership section for details.';
