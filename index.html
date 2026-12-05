@@ -233,6 +233,21 @@
       }
     }
 
+  
+    .membership-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; align-items:stretch; }
+    .membership-card { background:#fff; border:1px solid var(--line); border-radius:22px; padding:27px; box-shadow:0 8px 26px rgba(16,63,44,.045); display:flex; flex-direction:column; }
+    .membership-card.featured { border:2px solid var(--green); box-shadow:var(--shadow); position:relative; }
+    .membership-card h3 { margin:8px 0 5px; font-size:1.25rem; }
+    .membership-price { font-size:2rem; font-weight:800; letter-spacing:-.04em; color:var(--green-dark); margin:12px 0 4px; }
+    .membership-price small { font-size:.88rem; font-weight:600; letter-spacing:0; color:var(--muted); }
+    .membership-card ul { padding-left:19px; margin:17px 0 24px; color:var(--muted); }
+    .membership-card li { margin:8px 0; }
+    .membership-card .btn { margin-top:auto; align-self:flex-start; }
+    .membership-tag { display:inline-flex; align-self:flex-start; padding:6px 10px; border-radius:999px; background:var(--green-light); color:var(--green-dark); font-size:.76rem; font-weight:800; }
+    .membership-note { margin:20px 0 0; color:var(--muted); font-size:.88rem; }
+    @media(max-width:850px) { .membership-grid { grid-template-columns:1fr 1fr; } }
+    @media(max-width:620px) { .membership-grid { grid-template-columns:1fr; } .membership-card { padding:23px; } }
+
   </style>
 </head>
 <body>
@@ -253,6 +268,7 @@
       <nav id="mainNav" aria-label="Main navigation">
         <a href="#services">Services</a>
         <a href="#products">Products</a>
+        <a href="#membership">Membership</a>
         <a href="#prices">Price List</a>
         <a href="#gallery">Our Work</a>
         <a href="#contact">Contact</a>
@@ -391,6 +407,61 @@
       </div>
     </section>
 
+
+    <section class="soft-section" id="membership">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="kicker">Care plans & priority support</div>
+            <h2>Membership & Maintenance Plans</h2>
+            <p>Choose the support that suits your home, office or commercial space. Contact us to confirm coverage and schedule.</p>
+          </div>
+        </div>
+        <div class="membership-grid">
+          <article class="membership-card">
+            <span class="membership-tag">Pay when you need a service</span>
+            <h3>On-Demand Service</h3>
+            <div class="membership-price">₹199 <small>/ inspection</small></div>
+            <p class="section-intro">Book a visit whenever you need glass or fitting assistance.</p>
+            <ul>
+              <li>Inspection / visit charge: ₹199</li>
+              <li>Estimate after inspection: free</li>
+              <li>Repair, material and installation charged separately</li>
+              <li>Emergency transport within 5 km: ₹100, where applicable</li>
+            </ul>
+            <a class="btn btn-outline" href="#contact" data-service="Other / not sure yet">Enquire now ↗</a>
+          </article>
+          <article class="membership-card featured">
+            <span class="membership-tag">Priority support</span>
+            <h3>Priority Emergency</h3>
+            <div class="membership-price">₹199 <small>/ month</small></div>
+            <p class="section-intro">For customers who want faster attention when an urgent glass-related issue comes up.</p>
+            <ul>
+              <li>Priority handling of emergency requests</li>
+              <li>Target response: within 24 hours, subject to availability and location</li>
+              <li>Inspection, repair, parts and transport charges may apply separately</li>
+              <li>Membership renewal and coverage confirmed with the team</li>
+            </ul>
+            <a class="btn btn-primary" href="https://wa.me/919667611525?text=Hello%20SHAHJAD%20GLASS%2C%20I%20want%20to%20join%20the%20Priority%20Emergency%20Membership%20at%20Rs.%20199%20per%20month." target="_blank" rel="noopener">Join via WhatsApp ↗</a>
+          </article>
+          <article class="membership-card">
+            <span class="membership-tag">For offices & commercial spaces</span>
+            <h3>Office Gate Maintenance</h3>
+            <div class="membership-price">From ₹1,500 <small>/ month</small></div>
+            <p class="section-intro">Planned maintenance support for office gates and related fittings.</p>
+            <ul>
+              <li>2–5 gates: ₹1,500 per month</li>
+              <li>5–10 gates: ₹2,500 per month</li>
+              <li>10–15 gates: custom pricing</li>
+              <li>Monthly inspection, minor repairs and priority support as agreed</li>
+            </ul>
+            <a class="btn btn-outline" href="https://wa.me/919667611525?text=Hello%20SHAHJAD%20GLASS%2C%20please%20share%20an%20office%20gate%20maintenance%20membership%20quotation." target="_blank" rel="noopener">Get office plan quote ↗</a>
+          </article>
+        </div>
+        <p class="membership-note">Plan terms, service coverage, visit schedule and any additional charges will be confirmed before activation. Online recurring payments are not enabled yet; membership requests are currently handled through WhatsApp.</p>
+      </div>
+    </section>
+
     <section id="gallery">
       <div class="container">
         <div class="section-head">
@@ -458,7 +529,7 @@
   <footer>
     <div class="container footer-inner">
       <div><a class="brand" href="#home"><div class="brand-mark">SG</div><div><div class="brand-name">SHAHJAD GLASS</div><div class="brand-tag">QUALITY · TRUST · EXCELLENCE</div></div></a><p>© <span id="year"></span> SHAHJAD GLASS. All rights reserved.</p></div>
-      <div class="footer-links"><a href="#services">Services</a><a href="#products">Products</a><a href="#prices">Price List</a><a href="#contact">Contact</a><a href="mailto:shahjadglass@gmail.com">Email</a></div>
+      <div class="footer-links"><a href="#services">Services</a><a href="#products">Products</a><a href="#membership">Membership</a><a href="#prices">Price List</a><a href="#contact">Contact</a><a href="mailto:shahjadglass@gmail.com">Email</a></div>
     </div>
   </footer>
 
