@@ -611,5 +611,48 @@
     });
     document.getElementById('year').textContent = new Date().getFullYear();
   </script>
+<style>
+#shahjad-assistant{position:fixed;right:18px;bottom:88px;z-index:30;width:min(350px,calc(100vw - 28px));color:#fff;font-family:inherit}
+#shahjad-assistant .sa-card{background:linear-gradient(145deg,#031d17,#0b4936);border:1px solid #c89b3c;border-radius:22px;box-shadow:0 18px 50px #031d1760;overflow:hidden}
+#shahjad-assistant .sa-head{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid #c89b3c55}
+#shahjad-assistant .sa-avatar{width:58px;height:58px;flex:0 0 58px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 34%,#f0c6a4 0 22%,transparent 23%),radial-gradient(ellipse at 50% 85%,#0b6b4b 0 44%,transparent 45%),radial-gradient(ellipse at 50% 34%,#302018 0 37%,transparent 38%),linear-gradient(145deg,#e8d3a0,#a67b36);border:2px solid #d7b65e}
+#shahjad-assistant .sa-title{font-weight:800;color:#f7e6b6}#shahjad-assistant .sa-sub{font-size:12px;color:#c9d9cf}
+#shahjad-assistant .sa-body{padding:14px 16px}#shahjad-assistant .sa-message{font-size:14px;line-height:1.5;background:#ffffff12;border:1px solid #ffffff20;border-radius:14px;padding:12px;margin-bottom:12px}
+#shahjad-assistant .sa-actions{display:flex;gap:8px;flex-wrap:wrap}#shahjad-assistant button{border:1px solid #c89b3c;border-radius:999px;padding:10px 13px;background:#082b20;color:#fff;font-weight:700;font-size:13px;cursor:pointer}
+#shahjad-assistant button.sa-primary{background:linear-gradient(135deg,#f5dc98,#c89b3c);color:#10251e}#shahjad-assistant .sa-foot{font-size:11px;color:#c6d5cb;margin-top:10px}#shahjad-assistant .sa-close{margin-left:auto;padding:6px 10px}
+@media(max-width:620px){#shahjad-assistant{right:10px;bottom:76px}}
+</style>
+<aside id="shahjad-assistant" aria-label="Shahjad Glass voice assistant">
+ <div class="sa-card">
+  <div class="sa-head"><div class="sa-avatar" aria-hidden="true"></div><div><div class="sa-title">Shahjad AI Assistant</div><div class="sa-sub">Virtual Receptionist · हिंदी / English</div></div><button type="button" class="sa-close" id="saClose" aria-label="Close assistant">×</button></div>
+  <div class="sa-body"><div class="sa-message" id="saMessage" aria-live="polite">Hello! नमस्ते! Shahjad Glass and Paints में आपका स्वागत है। आप किस भाषा में बात करना पसंद करेंगे?</div>
+   <div class="sa-actions" id="saLanguage"><button type="button" class="sa-primary" data-lang="hi-IN">🇮🇳 हिंदी में बात करें</button><button type="button" data-lang="en-IN">🇬🇧 Speak in English</button></div>
+   <div class="sa-actions" id="saVoiceActions" hidden><button type="button" class="sa-primary" id="saListen">🎙️ बोलकर पूछें</button><button type="button" id="saRepeat">🔊 दोबारा सुनें</button><button type="button" id="saWhatsApp">WhatsApp enquiry</button></div>
+   <div class="sa-foot" id="saStatus">आवाज़ शुरू करने के लिए भाषा चुनें।</div>
+  </div>
+ </div>
+</aside>
+<script>
+(function(){
+ const root=document.getElementById('shahjad-assistant');if(!root||root.dataset.ready)return;root.dataset.ready='1';
+ const msg=root.querySelector('#saMessage'),status=root.querySelector('#saStatus'),langs=root.querySelector('#saLanguage'),actions=root.querySelector('#saVoiceActions');
+ let lang='hi-IN',lastText='',recognition=null;
+ function say(t){lastText=t;msg.textContent=t;if(!('speechSynthesis'in window)){status.textContent='इस browser में voice playback उपलब्ध नहीं है।';return;}window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=lang;u.rate=.96;u.pitch=1.02;u.onstart=function(){status.textContent=lang==='hi-IN'?'Assistant बोल रही है…':'Assistant is speaking…';};u.onend=function(){status.textContent=lang==='hi-IN'?'अब आप बोलकर सवाल पूछ सकते हैं।':'You can now ask a question by voice.';};window.speechSynthesis.speak(u);}
+ function answer(raw){const q=raw.toLowerCase();let a;
+ if(/price|rate|कीमत|दाम|रेट|प्राइस/.test(q))a=lang==='hi-IN'?'हमारी वेबसाइट पर ग्लास और मिरर की शुरुआती कीमतें Price List में दी गई हैं। सही quotation के लिए WhatsApp पर measurements भेजें।':'Starting prices for glass and mirrors are listed in our Price List. For an accurate quote, send your measurements on WhatsApp.';
+ else if(/membership|मेंबर|सदस्यता|प्लान/.test(q))a=lang==='hi-IN'?'हमारे membership plans में On-Demand Inspection, Priority Emergency और Office Gate Maintenance के Gold, Diamond और Platinum विकल्प हैं। Membership section में विवरण देखें।':'We offer On-Demand Inspection, Priority Emergency, and Gold, Diamond and Platinum Office Gate Maintenance plans. See the Membership section for details.';
+ else if(/glass|शीशा|ग्लास|toughened|फ्रॉस्ट/.test(q))a=lang==='hi-IN'?'हम toughened glass, frosted glass, glass doors और partitions उपलब्ध कराते हैं। आप किस तरह का काम करवाना चाहते हैं?':'We work with toughened glass, frosted glass, glass doors and partitions. What kind of glass work do you need?';
+ else if(/aluminium|एलुमिनियम|एल्युमिनियम|upvc|यूपीवीसी|window|खिड़की/.test(q))a=lang==='hi-IN'?'हम Aluminium और uPVC windows के काम में मदद करते हैं। कृपया size और location बताइए या WhatsApp पर enquiry भेजिए।':'We can help with aluminium and uPVC windows. Please share the size and location, or send an enquiry on WhatsApp.';
+ else if(/interior|इंटीरियर|wallpaper|curtain|पेंट/.test(q))a=lang==='hi-IN'?'हम interior finishes, wall panels, wallpapers, curtains और renovation solutions में मदद करते हैं। आपको कौन-सा काम चाहिए?':'We help with interior finishes, wall panels, wallpapers, curtains and renovation solutions. Which service are you looking for?';
+ else a=lang==='hi-IN'?'धन्यवाद! इस सवाल के लिए हमारी टीम आपको सही जानकारी देगी। WhatsApp enquiry दबाकर अपना सवाल भेजें।':'Thanks for your question. Our team can help with the exact details. Please use WhatsApp enquiry to send your question.';
+ say(a);}
+ langs.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){lang=b.dataset.lang;langs.hidden=true;actions.hidden=false;say(lang==='hi-IN'?'बहुत अच्छा! बताइए, मैं आपकी क्या मदद कर सकती हूँ? आप ग्लास, एल्युमिनियम, uPVC या इंटीरियर के बारे में पूछ सकते हैं।':'Great! How can I help you today? Ask me about glass, aluminium, uPVC or interior services.');});});
+ root.querySelector('#saListen').addEventListener('click',function(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){status.textContent='इस browser में voice recognition उपलब्ध नहीं है। WhatsApp से सवाल भेजें।';return;}if(recognition){try{recognition.stop();}catch(e){}}
+ recognition=new SR();recognition.lang=lang;recognition.interimResults=false;recognition.maxAlternatives=1;recognition.onstart=function(){status.textContent=lang==='hi-IN'?'सुन रही हूँ… अब बोलिए।':'Listening… please speak.';};recognition.onerror=function(){status.textContent=lang==='hi-IN'?'आवाज़ सुनने में समस्या हुई। दोबारा कोशिश करें।':'Could not hear you. Please try again.';};recognition.onresult=function(e){answer(e.results[0][0].transcript);};try{recognition.start();}catch(e){status.textContent='Microphone could not start. Please try again.';}});
+ root.querySelector('#saRepeat').addEventListener('click',function(){if(lastText)say(lastText);});
+ root.querySelector('#saWhatsApp').addEventListener('click',function(){window.open('https://wa.me/919667611525?text='+encodeURIComponent('Hello SHAHJAD GLASS, I have a question about your services.'),'_blank','noopener');});
+ root.querySelector('#saClose').addEventListener('click',function(){if(window.speechSynthesis)window.speechSynthesis.cancel();root.remove();});
+})();
+</script>
 </body>
 </html>
