@@ -632,6 +632,14 @@
   <div class="sa-body"><div class="sa-message" id="saMessage" aria-live="polite">Hello! नमस्ते! Shahjad Glass and Paints में आपका स्वागत है। आप किस भाषा में बात करना पसंद करेंगे?</div>
    <div class="sa-actions" id="saLanguage"><button type="button" class="sa-primary" data-lang="hi-IN">🇮🇳 हिंदी में बात करें</button><button type="button" data-lang="en-IN">🇬🇧 Speak in English</button></div>
    <div class="sa-actions" id="saVoiceActions" hidden><button type="button" class="sa-primary" id="saListen">🎙️ बोलकर पूछें</button><button type="button" id="saRepeat">🔊 दोबारा सुनें</button><button type="button" id="saWhatsApp">WhatsApp enquiry</button></div>
+   <form id="saLeadForm" hidden style="margin-top:12px;background:#fffefa;color:#10251e;border-radius:14px;padding:12px">
+    <label for="saLeadName">नाम / Name *</label><input id="saLeadName" name="name" required maxlength="80" autocomplete="name" placeholder="Customer name">
+    <label for="saLeadPhone" style="margin-top:8px">मोबाइल नंबर / Mobile number *</label><input id="saLeadPhone" name="phone" type="tel" required maxlength="20" autocomplete="tel" placeholder="Mobile number">
+    <label for="saLeadAddress" style="margin-top:8px">पता / Address *</label><textarea id="saLeadAddress" name="address" required maxlength="500" placeholder="Full address" style="min-height:65px"></textarea>
+    <label for="saLeadWork" style="margin-top:8px">कौन-सा काम चाहिए? / Work required *</label><textarea id="saLeadWork" name="work" required maxlength="1000" placeholder="Describe the required work" style="min-height:65px"></textarea>
+    <button type="submit" class="sa-primary" style="margin-top:10px;width:100%">Enquiry भेजें / Send enquiry</button>
+    <div id="saLeadStatus" role="status" aria-live="polite" style="font-size:12px;margin-top:8px;color:#174b34"></div>
+   </form>
    <div class="sa-foot" id="saStatus">आवाज़ शुरू करने के लिए भाषा चुनें।</div>
   </div>
  </div>
@@ -656,7 +664,9 @@
  root.querySelector('#saListen').addEventListener('click',function(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){status.textContent='इस browser में voice recognition उपलब्ध नहीं है। WhatsApp से सवाल भेजें।';return;}if(recognition){try{recognition.stop();}catch(e){}}
  recognition=new SR();recognition.lang=lang;recognition.interimResults=false;recognition.maxAlternatives=1;recognition.onstart=function(){status.textContent=lang==='hi-IN'?'सुन रही हूँ… अब बोलिए।':'Listening… please speak.';};recognition.onerror=function(){status.textContent=lang==='hi-IN'?'आवाज़ सुनने में समस्या हुई। दोबारा कोशिश करें।':'Could not hear you. Please try again.';};recognition.onresult=function(e){answer(e.results[0][0].transcript);};try{recognition.start();}catch(e){status.textContent='Microphone could not start. Please try again.';}});
  root.querySelector('#saRepeat').addEventListener('click',function(){if(lastText)say(lastText);});
- root.querySelector('#saWhatsApp').addEventListener('click',function(){window.open('https://wa.me/919667611525?text='+encodeURIComponent('Hello SHAHJAD GLASS, I have a question about your services.'),'_blank','noopener');});
+ const leadForm=root.querySelector('#saLeadForm');
+ root.querySelector('#saWhatsApp').addEventListener('click',function(){leadForm.hidden=!leadForm.hidden; if(!leadForm.hidden){root.querySelector('#saLeadName').focus(); status.textContent=lang==='hi-IN'?'कृपया नाम, मोबाइल नंबर, पता और काम की जानकारी भरें।':'Please enter name, mobile number, address and work required.';}});
+ leadForm.addEventListener('submit',async function(event){event.preventDefault();const submit=leadForm.querySelector('button[type="submit"]');const data={name:root.querySelector('#saLeadName').value.trim(),phone:root.querySelector('#saLeadPhone').value.trim(),address:root.querySelector('#saLeadAddress').value.trim(),work:root.querySelector('#saLeadWork').value.trim(),language:lang};const out=root.querySelector('#saLeadStatus');if(!data.name||!data.phone||!data.address||!data.work)return;submit.disabled=true;out.textContent=lang==='hi-IN'?'Enquiry भेजी जा रही है…':'Sending enquiry…';try{const response=await fetch('/.netlify/functions/new-enquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});const result=await response.json();if(!response.ok)throw new Error(result.error||'Could not send enquiry');out.textContent=lang==='hi-IN'?'धन्यवाद! आपकी enquiry भेज दी गई है।':'Thank you! Your enquiry has been sent.';leadForm.reset();}catch(error){out.textContent=lang==='hi-IN'?'अभी enquiry WhatsApp पर नहीं भेजी जा सकी। कृपया बाद में कोशिश करें या सीधे कॉल करें।':'The enquiry could not be forwarded yet. Please call us or try again later.';}finally{submit.disabled=false;}});
  root.querySelector('#saClose').addEventListener('click',function(){if(window.speechSynthesis)window.speechSynthesis.cancel();root.remove();});
 })();
 </script>
