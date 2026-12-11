@@ -625,6 +625,12 @@
 #shahjad-assistant .sa-actions{display:flex;gap:8px;flex-wrap:wrap}#shahjad-assistant button{border:1px solid #c89b3c;border-radius:999px;padding:10px 13px;background:#082b20;color:#fff;font-weight:700;font-size:13px;cursor:pointer}
 #shahjad-assistant button.sa-primary{background:linear-gradient(135deg,#f5dc98,#c89b3c);color:#10251e}#shahjad-assistant .sa-foot{font-size:11px;color:#c6d5cb;margin-top:10px}#shahjad-assistant .sa-close{margin-left:auto;padding:6px 10px}
 @media(max-width:620px){#shahjad-assistant{right:10px;bottom:76px}}
+
+#shahjad-assistant .sa-chat-entry{display:flex;gap:7px;margin-top:12px}
+#shahjad-assistant .sa-chat-entry input{min-width:0;flex:1;border:1px solid #d7b65e;border-radius:11px;padding:10px 11px;background:#fffefa;color:#10251e;font:inherit;font-size:13px}
+#shahjad-assistant .sa-chat-entry button{white-space:nowrap;border-radius:11px}
+#shahjad-assistant .sa-chat-hint{font-size:11px;color:#d4e2d8;margin-top:7px}
+#shahjad-assistant button:disabled{opacity:.55;cursor:wait}
 </style>
 <aside id="shahjad-assistant" aria-label="Shahjad Glass voice assistant">
  <div class="sa-card">
@@ -632,6 +638,11 @@
   <div class="sa-body"><div class="sa-message" id="saMessage" aria-live="polite">Hello! नमस्ते! Shahjad Glass and Paints में आपका स्वागत है। आप किस भाषा में बात करना पसंद करेंगे?</div>
    <div class="sa-actions" id="saLanguage"><button type="button" class="sa-primary" data-lang="hi-IN">🇮🇳 हिंदी में बात करें</button><button type="button" data-lang="en-IN">🇬🇧 Speak in English</button></div>
    <div class="sa-actions" id="saVoiceActions" hidden><button type="button" class="sa-primary" id="saListen">🎙️ बोलकर पूछें</button><button type="button" id="saRepeat">🔊 दोबारा सुनें</button><button type="button" id="saWhatsApp">WhatsApp enquiry</button></div>
+   <div class="sa-chat-entry" id="saChatEntry" hidden>
+    <input id="saChatInput" type="text" maxlength="1200" placeholder="अपना सवाल लिखें / Type your question…" aria-label="Ask Shahjad AI">
+    <button type="button" class="sa-primary" id="saChatSend">Send</button>
+   </div>
+   <div class="sa-chat-hint" id="saChatHint" hidden>आप लिखकर या बोलकर सवाल पूछ सकते हैं। / Type or speak your question.</div>
    <form id="saLeadForm" hidden style="margin-top:12px;background:#fffefa;color:#10251e;border-radius:14px;padding:12px">
     <label for="saLeadName">नाम / Name *</label><input id="saLeadName" name="name" required maxlength="80" autocomplete="name" placeholder="Customer name">
     <label for="saLeadPhone" style="margin-top:8px">मोबाइल नंबर / Mobile number *</label><input id="saLeadPhone" name="phone" type="tel" required maxlength="20" autocomplete="tel" placeholder="Mobile number">
@@ -652,15 +663,26 @@
  function pickSweetVoice(targetLang){const voices=window.speechSynthesis.getVoices()||[];const female=/female|woman|samantha|victoria|karen|serena|ava|aria|jenny|sara|susan|zira|moira|tessa|siri/i;const indian=/india|indian|hi-in|en-in/i;const target=voices.filter(v=>v.lang&&v.lang.toLowerCase().startsWith(targetLang.toLowerCase().split('-')[0]));const nonIndian=target.filter(v=>!indian.test(v.name+' '+v.lang));const preferred=nonIndian.filter(v=>female.test(v.name));return preferred[0]||nonIndian[0]||target.find(v=>female.test(v.name))||target[0]||null;}
  function say(t){lastText=t;msg.textContent=t;if(!('speechSynthesis'in window)){status.textContent='इस browser में voice playback उपलब्ध नहीं है।';return;}window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=lang;u.rate=.90;u.pitch=1.16;const voice=pickSweetVoice(lang);if(voice)u.voice=voice;u.onstart=function(){const face=root.querySelector('.sa-avatar');if(face)face.classList.add('is-speaking');status.textContent=lang==='hi-IN'?'Sweet International शैली में assistant बोल रही है…':'Assistant is speaking in the Sweet International style…';};u.onend=function(){const face=root.querySelector('.sa-avatar');if(face)face.classList.remove('is-speaking');status.textContent=lang==='hi-IN'?'अब आप बोलकर सवाल पूछ सकते हैं।':'You can now ask a question by voice.';};u.onerror=function(){const face=root.querySelector('.sa-avatar');if(face)face.classList.remove('is-speaking');status.textContent='इस device पर चुनी गई voice उपलब्ध नहीं है।';};window.speechSynthesis.speak(u);}
  window.speechSynthesis&&window.speechSynthesis.addEventListener&&window.speechSynthesis.addEventListener('voiceschanged',function(){});
- function answer(raw){const q=raw.toLowerCase();let a;
- if(/price|rate|कीमत|दाम|रेट|प्राइस/.test(q))a=lang==='hi-IN'?'हमारी वेबसाइट पर ग्लास और मिरर की शुरुआती कीमतें Price List में दी गई हैं। सही quotation के लिए WhatsApp पर measurements भेजें।':'Starting prices for glass and mirrors are listed in our Price List. For an accurate quote, send your measurements on WhatsApp.';
- else if(/membership|मेंबर|सदस्यता|प्लान/.test(q))a=lang==='hi-IN'?'हमारे membership plans में On-Demand Inspection, Priority Emergency और Office Gate Maintenance के Gold, Diamond और Platinum विकल्प हैं। Membership section में विवरण देखें।':'We offer On-Demand Inspection, Priority Emergency, and Gold, Diamond and Platinum Office Gate Maintenance plans. See the Membership section for details.';
+ function fallbackAnswer(raw){const q=raw.toLowerCase();let a;
+ if(/price|rate|कीमत|दाम|रेट|प्राइस/.test(q))a=lang==='hi-IN'?'हमारी वेबसाइट पर ग्लास और मिरर की शुरुआती कीमतें Price List में दी गई हैं। सही quotation के लिए measurements, thickness और location भेजें।':'Starting prices for glass and mirrors are listed in our Price List. Share measurements, thickness and location for a project quotation.';
+ else if(/membership|मेंबर|सदस्यता|प्लान/.test(q))a=lang==='hi-IN'?'Membership section में उपलब्ध plans और उनकी शर्तें देखें। किसी plan की पुष्टि हमारी टीम से करें।':'Please see the Membership section for available plans and terms. Our team can confirm plan details.';
  else if(/glass|शीशा|ग्लास|toughened|फ्रॉस्ट/.test(q))a=lang==='hi-IN'?'हम toughened glass, frosted glass, glass doors और partitions उपलब्ध कराते हैं। आप किस तरह का काम करवाना चाहते हैं?':'We work with toughened glass, frosted glass, glass doors and partitions. What kind of glass work do you need?';
- else if(/aluminium|एलुमिनियम|एल्युमिनियम|upvc|यूपीवीसी|window|खिड़की/.test(q))a=lang==='hi-IN'?'हम Aluminium और uPVC windows के काम में मदद करते हैं। कृपया size और location बताइए या WhatsApp पर enquiry भेजिए।':'We can help with aluminium and uPVC windows. Please share the size and location, or send an enquiry on WhatsApp.';
+ else if(/aluminium|एलुमिनियम|एल्युमिनियम|upvc|यूपीवीसी|window|खिड़की/.test(q))a=lang==='hi-IN'?'हम Aluminium और uPVC windows के काम में मदद करते हैं। कृपया size और location बताइए।':'We can help with aluminium and uPVC windows. Please share the size and location.';
  else if(/interior|इंटीरियर|wallpaper|curtain|पेंट/.test(q))a=lang==='hi-IN'?'हम interior finishes, wall panels, wallpapers, curtains और renovation solutions में मदद करते हैं। आपको कौन-सा काम चाहिए?':'We help with interior finishes, wall panels, wallpapers, curtains and renovation solutions. Which service are you looking for?';
- else a=lang==='hi-IN'?'धन्यवाद! इस सवाल के लिए हमारी टीम आपको सही जानकारी देगी। WhatsApp enquiry दबाकर अपना सवाल भेजें।':'Thanks for your question. Our team can help with the exact details. Please use WhatsApp enquiry to send your question.';
+ else a=lang==='hi-IN'?'धन्यवाद! हमारी टीम इस सवाल पर आपकी मदद करेगी। WhatsApp enquiry से अपना सवाल भेजें।':'Thanks for your question. Our team can help with the exact details. Please use WhatsApp enquiry to contact us.';
  say(a);}
- langs.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){lang=b.dataset.lang;langs.hidden=true;actions.hidden=false;say(lang==='hi-IN'?'बहुत अच्छा! बताइए, मैं आपकी क्या मदद कर सकती हूँ? आप ग्लास, एल्युमिनियम, uPVC या इंटीरियर के बारे में पूछ सकते हैं।':'Great! How can I help you today? Ask me about glass, aluminium, uPVC or interior services.');});});
+ const chatHistory=[];
+ async function answer(raw){const question=String(raw||'').trim().slice(0,1200);if(!question)return;const send=root.querySelector('#saChatSend');if(send)send.disabled=true;status.textContent=lang==='hi-IN'?'जवाब तैयार कर रही हूँ…':'Preparing your answer…';msg.textContent=lang==='hi-IN'?'कृपया एक क्षण रुकें…':'One moment, please…';
+ chatHistory.push({role:'user',content:question});while(chatHistory.length>12)chatHistory.shift();
+ try{const response=await fetch('/.netlify/functions/ai-chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:chatHistory,language:lang})});const data=await response.json();if(!response.ok)throw new Error(data.error||'AI service unavailable');const reply=String(data.reply||'').trim();if(!reply)throw new Error('Empty AI response');chatHistory.push({role:'assistant',content:reply});say(reply);}
+ catch(error){chatHistory.pop();fallbackAnswer(question);status.textContent=lang==='hi-IN'?'AI अभी configure नहीं है या उपलब्ध नहीं है। फिलहाल सीमित सहायता उपलब्ध है।':'Live AI is not configured or temporarily unavailable. Limited fallback help is available.';}
+ finally{if(send)send.disabled=false;}}
+
+ const chatEntry=root.querySelector('#saChatEntry'),chatInput=root.querySelector('#saChatInput');
+ function submitTyped(){const value=chatInput.value.trim();if(!value)return;chatInput.value='';answer(value);}
+ root.querySelector('#saChatSend').addEventListener('click',submitTyped);
+ chatInput.addEventListener('keydown',function(event){if(event.key==='Enter'){event.preventDefault();submitTyped();}});
+ langs.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){lang=b.dataset.lang;langs.hidden=true;actions.hidden=false;chatEntry.hidden=false;root.querySelector('#saChatHint').hidden=false;say(lang==='hi-IN'?'बहुत अच्छा! बताइए, मैं आपकी क्या मदद कर सकती हूँ? आप ग्लास, एल्युमिनियम, uPVC या इंटीरियर के बारे में पूछ सकते हैं।':'Great! How can I help you today? Ask me about glass, aluminium, uPVC or interior services.');});});
  root.querySelector('#saListen').addEventListener('click',function(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){status.textContent='इस browser में voice recognition उपलब्ध नहीं है। WhatsApp से सवाल भेजें।';return;}if(recognition){try{recognition.stop();}catch(e){}}
  recognition=new SR();recognition.lang=lang;recognition.interimResults=false;recognition.maxAlternatives=1;recognition.onstart=function(){status.textContent=lang==='hi-IN'?'सुन रही हूँ… अब बोलिए।':'Listening… please speak.';};recognition.onerror=function(){status.textContent=lang==='hi-IN'?'आवाज़ सुनने में समस्या हुई। दोबारा कोशिश करें।':'Could not hear you. Please try again.';};recognition.onresult=function(e){answer(e.results[0][0].transcript);};try{recognition.start();}catch(e){status.textContent='Microphone could not start. Please try again.';}});
  root.querySelector('#saRepeat').addEventListener('click',function(){if(lastText)say(lastText);});
