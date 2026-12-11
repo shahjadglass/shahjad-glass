@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Admin Login | SHAHJAD GLASS</title>
+<style>
+:root{color-scheme:dark;--green:#0b6b4b;--gold:#c89b3c}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(145deg,#031d17,#0b4936);font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#fff}
+.card{width:min(100%,420px);padding:30px;border:1px solid #c89b3c88;border-radius:22px;background:#06271df2;box-shadow:0 20px 60px #0006}
+.logo{width:54px;height:54px;display:grid;place-items:center;border:1px solid var(--gold);border-radius:15px;color:#f2d88f;font-weight:900;font-size:20px}
+h1{margin:18px 0 5px;font-size:26px}p{color:#cbd9d0;margin:0 0 22px}
+label{display:block;margin:0 0 8px;font-weight:700}input{width:100%;padding:14px;border-radius:11px;border:1px solid #b9c9be;background:#fff;color:#10251e;font:inherit}
+button{width:100%;margin-top:15px;padding:14px;border:0;border-radius:11px;background:linear-gradient(135deg,#f5dc98,#c89b3c);color:#10251e;font-weight:800;font-size:16px;cursor:pointer}
+#status{min-height:24px;margin-top:14px;font-size:14px;color:#f2d88f}a{display:inline-block;margin-top:18px;color:#e9d59e;text-decoration:none}
+</style></head>
+<body><main class="card"><div class="logo">SG</div><h1>Admin Login</h1><p>SHAHJAD GLASS · सुरक्षित एडमिन क्षेत्र</p>
+<form id="login"><label for="password">Admin Password</label><input id="password" type="password" autocomplete="current-password" required placeholder="अपना Admin password डालें"><button id="submit" type="submit">Login</button><div id="status" role="status" aria-live="polite"></div></form>
+<a href="/">← वेबसाइट पर वापस जाएँ</a></main>
+<script>
+const form=document.getElementById('login'),status=document.getElementById('status'),button=document.getElementById('submit');
+async function check(){try{const r=await fetch('/.netlify/functions/admin-auth',{credentials:'same-origin'});if(r.ok){status.textContent='आप पहले से लॉगिन हैं। अगला Admin फीचर अगले चरण में जोड़ा जाएगा।';form.hidden=true;}}catch(e){}}
+form.addEventListener('submit',async e=>{e.preventDefault();button.disabled=true;status.textContent='लॉगिन जाँचा जा रहा है…';try{const r=await fetch('/.netlify/functions/admin-auth',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:document.getElementById('password').value})});const data=await r.json();if(!r.ok)throw new Error(data.error||'Login failed');form.reset();status.textContent='लॉगिन सफल। सुरक्षित Admin session शुरू हो गया है।';}catch(err){status.textContent=err.message;}finally{button.disabled=false;}});
+check();
+</script></body></html>
