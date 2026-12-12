@@ -75,20 +75,12 @@
     .service-card p { margin: 0; color: var(--muted); font-size: .94rem; }
     .service-card a { display: inline-block; margin-top: 17px; color: var(--green); font-weight: 800; font-size: .9rem; }
     .soft-section { background: #edf6ef; }
-    .price-wrap { display: grid; grid-template-columns: .72fr 1.28fr; gap: 28px; align-items: start; }
-    .price-note { background: var(--green); color: white; padding: 28px; border-radius: 22px; position: sticky; top: 100px; }
-    .price-note h3 { font-size: 1.55rem; margin: 0 0 10px; }
-    .price-note p { color: #d9eee1; }
-    .price-note .btn { margin-top: 10px; }
-    .price-panel { background: white; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; margin-bottom: 16px; }
-    .price-panel h3 { margin: 0; padding: 17px 20px; background: #f5faf6; border-bottom: 1px solid var(--line); font-size: 1.05rem; }
     table { border-collapse: collapse; width: 100%; }
     th, td { padding: 12px 20px; text-align: left; border-bottom: 1px solid #edf2ee; }
     th { color: var(--muted); font-size: .82rem; font-weight: 750; }
     td { font-size: .94rem; }
     td:last-child { color: var(--green); font-weight: 800; white-space: nowrap; }
     tr:last-child td { border-bottom: 0; }
-    .price-disclaimer { color: var(--muted); font-size: .82rem; margin-top: 8px; }
     .gallery-grid { display: grid; grid-template-columns: 1.2fr 1fr 1fr; grid-template-rows: 190px 190px; gap: 14px; }
     .gallery-item { position: relative; border-radius: 17px; overflow: hidden; background: linear-gradient(145deg,#e2eee5,#b5d3bf); }
     .gallery-item:first-child { grid-row: span 2; }
@@ -139,7 +131,6 @@
       .hero-photo, .hero-photo img, .photo-fallback { height: 340px; min-height: 340px; }
       .float-card { left: 12px; }
       .service-grid { grid-template-columns: repeat(2,1fr); }
-      .price-note { position: static; }
       nav { gap: 14px; }
       nav .nav-quote { display: none; }
     }
@@ -202,7 +193,6 @@
     .brand-mark { border-radius: 14px; }
     .hero { padding-top: 76px; padding-bottom: 68px; }
     .hero-photo { border: 7px solid rgba(255,255,255,.78); }
-    .service-card, .step, .price-panel, form, details {
       box-shadow: 0 8px 26px rgba(16,63,44,.045);
     }
     .service-card { padding: 27px; }
@@ -213,7 +203,6 @@
     .section-head { margin-bottom: 34px; }
     .gallery-item img { transition: transform .45s ease; }
     .gallery-item:hover img { transform: scale(1.045); }
-    .price-panel h3 { padding-top: 19px; padding-bottom: 19px; }
     .whatsapp-float { box-shadow: 0 10px 28px rgba(10,70,40,.28); }
     @media (max-width: 850px) {
       .hero { padding-top: 48px; }
@@ -271,8 +260,6 @@
     .service-card,.step,.price-panel,form,details,.membership-card{background:#fffefa;border-color:#d9dfd7;box-shadow:0 10px 30px rgba(3,29,23,.07)}
     .service-icon,.step-number{background:linear-gradient(145deg,#0b6b4b,#031d17);color:var(--gold-light)}
     .service-card a,td:last-child{color:#0b6b4b}
-    .price-note,.contact-info{background:linear-gradient(145deg,#0b4b37,#031d17);border:1px solid rgba(200,155,60,.5)}
-    .price-panel h3{background:#09291f;color:#f5e6bd;border-bottom-color:rgba(200,155,60,.3)}
     .membership-card.featured{border:2px solid var(--gold);box-shadow:0 16px 38px rgba(3,29,23,.12)}
     .membership-tag{background:#f4ead0;color:#6f5116}.membership-price{color:#0b4b37}
     input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(200,155,60,.18)}
@@ -305,7 +292,6 @@
         <a href="#products">Products</a>
         <a href="#gallery">Our Work</a>
         <a href="#contact">Contact</a>
-        <a href="#prices">Price List</a>
         <a class="btn btn-primary nav-quote" href="#contact">Get a Quote ↗</a>
       </nav>
     </div>
@@ -409,75 +395,7 @@
       </div>
     </section>
 
-    <section class="soft-section" id="prices">
-      <div class="container">
-        <div class="section-head">
-          <div><div class="kicker">Transparent starting prices</div><h2>Selected price list</h2><p>Indicative rates for popular mirror options. Final pricing depends on size, specification, fittings and installation.</p></div>
-        </div>
-        <div class="price-wrap">
-          <aside class="price-note">
-            <div class="kicker" style="color:#c7ead3">SHAHJAD GLASS</div>
-            <h3>Have a custom requirement?</h3>
-            <p>Share your measurements, preferred glass type and location. We'll help you request a project-specific quotation.</p>
-            <a class="btn btn-light" href="https://wa.me/919667611525?text=Hello%20SHAHJAD%20GLASS%2C%20please%20help%20me%20with%20a%20glass%20quotation." target="_blank" rel="noopener">Ask on WhatsApp ↗</a>
-          </aside>
-          <div>
-            <div class="price-panel">
-              <h3>LED & Normal Mirrors <span style="color:var(--muted);font-weight:500;font-size:.82rem">(per sq. ft.)</span></h3>
-              <table><thead><tr><th>Product</th><th>Price</th></tr></thead><tbody>
-                <tr><td>Single-light LED mirror</td><td>₹380 / sq. ft.</td></tr>
-                <tr><td>Triple-light LED mirror</td><td>₹450–₹700 / sq. ft.</td></tr>
-                <tr><td>Normal mirror</td><td>₹110–₹250 / sq. ft.</td></tr>
-              </tbody></table>
-            </div>
-            <div class="price-panel">
-              <h3>Clear Toughened Glass <span style="color:var(--muted);font-weight:500;font-size:.82rem">(per sq. ft.)</span></h3>
-              <table><thead><tr><th>Thickness</th><th>Listed rate</th></tr></thead><tbody>
-                <tr><td>5 mm</td><td>₹115</td></tr><tr><td>6 mm</td><td>₹135</td></tr><tr><td>8 mm</td><td>₹145</td></tr><tr><td>10 mm</td><td>₹160</td></tr><tr><td>12 mm</td><td>₹180</td></tr>
-              </tbody></table>
-            </div>
-            <div class="price-panel">
-              <h3>Frosted Glass <span style="color:var(--muted);font-weight:500;font-size:.82rem">(per sq. ft.)</span></h3>
-              <table><thead><tr><th>Thickness</th><th>Non-toughened</th><th>Toughened</th></tr></thead><tbody>
-                <tr><td>5 mm</td><td>₹90</td><td>₹135</td></tr>
-                <tr><td>6 mm</td><td>₹125</td><td>₹150</td></tr>
-                <tr><td>8 mm</td><td>₹150</td><td>₹190</td></tr>
-                <tr><td>10 mm</td><td>₹190</td><td>₹240</td></tr>
-                <tr><td>12 mm</td><td>₹240</td><td>₹290</td></tr>
-              </tbody></table>
-            </div>
-            <div class="price-panel">
-              <h3>Brown Table-Top Glass <span style="color:var(--muted);font-weight:500;font-size:.82rem">(per sq. ft.)</span></h3>
-              <table><thead><tr><th>Thickness</th><th>Non-toughened</th><th>Toughened</th></tr></thead><tbody>
-                <tr><td>5 mm</td><td>₹90</td><td>₹130</td></tr>
-                <tr><td>8 mm</td><td>₹170</td><td>₹240</td></tr>
-                <tr><td>10 mm</td><td>₹230</td><td>₹310</td></tr>
-                <tr><td>12 mm</td><td>₹300</td><td>₹380</td></tr>
-              </tbody></table>
-            </div>
-            <div class="price-panel">
-              <h3>Other Glass Products & Materials</h3>
-              <table><thead><tr><th>Product</th><th>Price</th></tr></thead><tbody>
-                <tr><td>White lacquer glass, 5 mm</td><td>₹180 / sq. ft.</td></tr>
-                <tr><td>Frosted glass film (including labour)</td><td>₹50–₹90 / sq. ft.</td></tr>
-                <tr><td>Silicone / Nail-Free adhesive</td><td>₹550</td></tr>
-                <tr><td>1-inch stud</td><td>₹75 / piece</td></tr>
-              </tbody></table>
-            </div>
-            <div class="price-panel">
-              <h3>Additional services</h3>
-              <table><thead><tr><th>Service</th><th>Listed rate</th></tr></thead><tbody>
-                <tr><td>Grinding & polishing</td><td>+₹10 / sq. ft.</td></tr>
-                <tr><td>Glass bevelling</td><td>₹50 / sq. ft.</td></tr>
-                <tr><td>Full pencil edge</td><td>₹50 / sq. ft.</td></tr>
-                <tr><td>Glass hole</td><td>₹30 / hole</td></tr>
-              </tbody></table>
-            </div>
-            <p class="price-disclaimer">Rates are indicative and may change. Confirm current price, glass specification, GST if applicable, hardware, labour, transport and installation charges before ordering. Prices not shown for a product are available on request. Toughened-glass thickness and suitability must be confirmed for the intended application.</p>
-          </div>
-        </div>
-      </div>
-    </section>
+    
 
     <section id="products">
       <div class="container">
@@ -485,10 +403,10 @@
           <div><div class="kicker">Product catalogue</div><h2>Products for your project</h2><p>Explore our main product categories. Contact us for available sizes, finishes, fittings and project-specific pricing.</p></div>
         </div>
         <div class="service-grid">
-          <article class="service-card"><div class="service-icon">◫</div><h3>Clear & Toughened Glass</h3><p>Multiple thickness options for suitable doors, partitions, panels and other applications.</p><a href="#prices" data-service="Toughened glass">View listed rates →</a></article>
-          <article class="service-card"><div class="service-icon">❄</div><h3>Frosted Glass & Film</h3><p>Privacy solutions for offices, bathrooms, doors and interior partitions.</p><a href="#prices" data-service="Other / not sure yet">View listed rates →</a></article>
-          <article class="service-card"><div class="service-icon">✧</div><h3>LED Mirrors</h3><p>Single-light and triple-light styles for bathrooms, dressing areas and modern interiors.</p><a href="#prices" data-service="LED and designer mirrors">View listed rates →</a></article>
-          <article class="service-card"><div class="service-icon">▤</div><h3>Table-Top Glass</h3><p>Brown table-top glass options in selected thicknesses, with toughened choices listed.</p><a href="#prices" data-service="Other / not sure yet">View listed rates →</a></article>
+          <article class="service-card"><div class="service-icon">◫</div><h3>Clear & Toughened Glass</h3><p>Multiple thickness options for suitable doors, partitions, panels and other applications.</p><a href="#contact">Request a quote →</a></article>
+          <article class="service-card"><div class="service-icon">❄</div><h3>Frosted Glass & Film</h3><p>Privacy solutions for offices, bathrooms, doors and interior partitions.</p><a href="#contact">Request a quote →</a></article>
+          <article class="service-card"><div class="service-icon">✧</div><h3>LED Mirrors</h3><p>Single-light and triple-light styles for bathrooms, dressing areas and modern interiors.</p><a href="#contact">Request a quote →</a></article>
+          <article class="service-card"><div class="service-icon">▤</div><h3>Table-Top Glass</h3><p>Brown table-top glass options in selected thicknesses, with toughened choices listed.</p><a href="#contact">Request a quote →</a></article>
           <article class="service-card"><div class="service-icon">▥</div><h3>Aluminium & uPVC</h3><p>Window and frame solutions. Pricing depends on dimensions, profile and hardware.</p><a href="#contact" data-service="Aluminium and uPVC windows">Request a quote →</a></article>
           <article class="service-card"><div class="service-icon">⌂</div><h3>Shower & Interior Products</h3><p>Shower partitions, sliding fittings, coloured glass, wall panels, wallpapers and curtains.</p><a href="#contact" data-service="Glass shower enclosure">Request a quote →</a></article>
         </div>
@@ -653,7 +571,7 @@
  function say(t){lastText=t;msg.textContent=t;if(!('speechSynthesis'in window)){status.textContent='इस browser में voice playback उपलब्ध नहीं है।';return;}window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=lang;u.rate=.90;u.pitch=1.16;const voice=pickSweetVoice(lang);if(voice)u.voice=voice;u.onstart=function(){const face=root.querySelector('.sa-avatar');if(face)face.classList.add('is-speaking');status.textContent=lang==='hi-IN'?'Sweet International शैली में assistant बोल रही है…':'Assistant is speaking in the Sweet International style…';};u.onend=function(){const face=root.querySelector('.sa-avatar');if(face)face.classList.remove('is-speaking');status.textContent=lang==='hi-IN'?'अब आप बोलकर सवाल पूछ सकते हैं।':'You can now ask a question by voice.';};u.onerror=function(){const face=root.querySelector('.sa-avatar');if(face)face.classList.remove('is-speaking');status.textContent='इस device पर चुनी गई voice उपलब्ध नहीं है।';};window.speechSynthesis.speak(u);}
  window.speechSynthesis&&window.speechSynthesis.addEventListener&&window.speechSynthesis.addEventListener('voiceschanged',function(){});
  function answer(raw){const q=raw.toLowerCase();let a;
- if(/price|rate|कीमत|दाम|रेट|प्राइस/.test(q))a=lang==='hi-IN'?'हमारी वेबसाइट पर ग्लास और मिरर की शुरुआती कीमतें Price List में दी गई हैं। सही quotation के लिए WhatsApp पर measurements भेजें।':'Starting prices for glass and mirrors are listed in our Price List. For an accurate quote, send your measurements on WhatsApp.';
+ if(/price|rate|कीमत|दाम|रेट|प्राइस/.test(q))a=lang==='hi-IN'?'हमारी कीमतें काम की माप, ग्लास की specification और installation के अनुसार तय होती हैं। सही quotation के लिए WhatsApp पर जानकारी भेजें।':'Pricing depends on measurements, glass specification and installation. Send your requirements on WhatsApp for a quotation.';
  else if(/membership|मेंबर|सदस्यता|प्लान/.test(q))a=lang==='hi-IN'?'हमारे membership plans में On-Demand Inspection, Priority Emergency और Office Gate Maintenance के Gold, Diamond और Platinum विकल्प हैं। Membership section में विवरण देखें।':'We offer On-Demand Inspection, Priority Emergency, and Gold, Diamond and Platinum Office Gate Maintenance plans. See the Membership section for details.';
  else if(/glass|शीशा|ग्लास|toughened|फ्रॉस्ट/.test(q))a=lang==='hi-IN'?'हम toughened glass, frosted glass, glass doors और partitions उपलब्ध कराते हैं। आप किस तरह का काम करवाना चाहते हैं?':'We work with toughened glass, frosted glass, glass doors and partitions. What kind of glass work do you need?';
  else if(/aluminium|एलुमिनियम|एल्युमिनियम|upvc|यूपीवीसी|window|खिड़की/.test(q))a=lang==='hi-IN'?'हम Aluminium और uPVC windows के काम में मदद करते हैं। कृपया size और location बताइए या WhatsApp पर enquiry भेजिए।':'We can help with aluminium and uPVC windows. Please share the size and location, or send an enquiry on WhatsApp.';
